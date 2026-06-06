@@ -1,0 +1,195 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Firebase Docs</title>
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f0f2f5;
+            font-family: Arial, sans-serif;
+            gap: 30px;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: min(90%, 420px);
+            padding: 24px;
+            gap: 18px;
+            border-radius: 16px;
+            background: #ffffff;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        .container > div {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            background: #0057ff;
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div>
+            <div>
+                <h1 id="titulo1">Registra un Usuario</h1>
+            </div>
+          
+       
+        </div>
+        <br>
+        <div>
+            <div>
+                <label >Nombre:</label>
+                <input type="text" id="nombre" name="nombre">
+            </div>
+            <div>
+                <label >Contraseña:</label>
+                <input type="text" id="contraseña" name="contraseña">
+            </div>
+            <button id="guardar">Registrar</button>
+        </div>
+    </div>
+    <br>
+     <div class="container">
+        <div>
+            <div>
+                <h1 id="titulo1">Busca un Usuario</h1>
+            </div>
+          
+       
+        </div>
+        <br>
+        <div>
+            <div>
+                <label >Nombre:</label>
+                <input type="text" id="nombre1" name="nombre">
+            </div>
+            <div>
+                <label >Contraseña:</label>
+                <input type="text" id="contraseña1" name="contraseña">
+            </div>
+            <button id="buscar">Buscar</button>
+        </div>
+    </div>
+    <script type="module">
+        // Import the functions you need from the SDKs you need
+
+        const titulo1 = document.getElementById("titulo1");
+        const titulo2 = document.getElementById("titulo2");
+
+        const nombreInput = document.getElementById("nombre");
+        const contraseñaInput = document.getElementById("contraseña");
+
+        const nombreInput1 = document.getElementById("nombre1");
+        const contraseñaInput1 = document.getElementById("contraseña1");
+
+        const guardarBtn = document.getElementById("guardar");
+        const buscarBtn = document.getElementById("buscar");
+      
+        // Import the functions you need from the SDKs you need
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-app.js";
+        import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-analytics.js";
+        import { getDatabase, ref, onValue, runTransaction, set } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-database.js";
+        // TODO: Add SDKs for Firebase products that you want to use
+        // https://firebase.google.com/docs/web/setup#available-libraries
+
+        // Your web app's Firebase configuration
+        // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+        const firebaseConfig = {
+            apiKey: "AIzaSyBL1jHbq3LiZn_TwTpS5PFqV270EOMlEiQ",
+            authDomain: "examples-22a66.firebaseapp.com",
+            projectId: "examples-22a66",
+            storageBucket: "examples-22a66.firebasestorage.app",
+            messagingSenderId: "745931226240",
+            appId: "1:745931226240:web:cdba004d42551ae7ae3a65",
+            measurementId: "G-X2Z2QK1L6R"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const analytics = getAnalytics(app);
+        const database = getDatabase(app);
+
+        guardarBtn.addEventListener("click", () => {
+            const nombre = nombreInput.value;
+            const contraseña = contraseñaInput.value;
+
+            if (nombre === "" || contraseña === "") {
+                alert("Por favor, completa ambos campos");
+                return;
+            }
+            set(ref(database, "usuarios/" + nombre), {
+                usuario: nombre,
+                contraseña: contraseña
+
+
+            });
+
+            nombreInput.value = "";
+            contraseñaInput.value = "";
+        });
+
+
+        
+
+        buscarBtn.addEventListener("click", () => {
+            const nombre = nombreInput1.value;
+            const contraseña = contraseñaInput1.value;
+
+            const usuarioRef = ref(database, "usuarios/" + nombre);
+            onValue(usuarioRef, (snapshot) => {
+                const data = snapshot.val();
+                
+                if (data && (data.usuario != null && data.contraseña != null)) {
+                    alert(`Bienvenido ${data.usuario}`);
+
+                    nombreInput1.value = "";
+                    contraseñaInput1.value = "";
+                } else {
+                    alert("Usuario no encontrado");
+                }
+            });
+        });
+
+
+        </script>
+</body>
+</html>
